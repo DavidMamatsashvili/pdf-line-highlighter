@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Linewise PDF Reader",
+  "version": "1.0.0",
+  "description": "Read PDFs one line at a time with Tab and Shift+Tab navigation.",
+  "permissions": ["tabs"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Highlight this PDF in the current tab"
+  }
+}

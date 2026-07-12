@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF reader</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="PDF Reader home"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm8 0v5h5M8 13h8M8 17h6"/></svg></span><span>PDF Line Highlighter</span></a>
+      <div class="document-name" id="document-name">No document open</div>
+      <div class="header-actions">
+        <label class="upload-button" for="pdf-input"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m0 0-5 5m5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg> Open PDF</label>
+        <input id="pdf-input" type="file" accept="application/pdf" hidden />
+        <button class="icon-button" id="theme-button" type="button" aria-label="Toggle theme"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></button>
+      </div>
+    </header>
+
+    <section class="reader-layout" aria-label="PDF reader">
+      <aside class="sidebar">
+        <div class="sidebar-heading">Reading tools</div>
+        <button class="tool active" type="button"><span class="tool-icon">☷</span><span>Follow a line<small>Keep your place as you read</small></span><span class="status-dot" title="On"></span></button>
+        <button class="tool" type="button" id="reset-focus"><span class="tool-icon">↺</span><span>Start from the top<small>Return to the first page</small></span></button>
+        <div class="shortcut-card">
+          <span class="shortcut-key">Tab</span>
+          <p>Move forward one line</p>
+          <span class="shortcut-key small">Shift + Tab</span>
+          <p>Move back one line</p>
+        </div>
+        <p class="sidebar-note">Tip: click any line to pick up reading from there.</p>
+      </aside>
+
+      <section class="workspace">
+        <div class="reader-toolbar">
+          <div class="page-control"><button id="prev-page" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><span id="page-label">No document</span><button id="next-page" type="button" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button></div>
+          <div class="focus-meter"><span class="pulse"></span><span id="line-count">Upload a PDF to start</span></div>
+          <div class="zoom-control"><button id="zoom-out" type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><span id="zoom-label">100%</span><button id="zoom-in" type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14"/></svg></button></div>
+        </div>
+
+        <div class="document-stage" id="document-stage" tabindex="0" aria-label="PDF viewer. Press Tab to advance one line.">
+          <div class="empty-state" id="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 15h8M8 18h5"/></svg></div><h1>Open a PDF to begin</h1><p>Your document will appear here at its original page size.</p><label class="upload-button large" for="pdf-input">Choose PDF</label></div>
+          <div class="pdf-pages" id="pdf-pages"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="lib/pdf.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
